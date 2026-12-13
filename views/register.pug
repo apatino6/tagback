@@ -1,0 +1,21 @@
+extends layout
+
+block content
+  .form-page
+    h1 Create an account
+    p Register to manage your belongings or report an item you found.
+    if error
+      p.error= error
+    form(action="/register" method="post")
+      label(for="name") Name
+      input#name(name="name" value=form.name minlength="2" maxlength="60" autocomplete="name" required)
+      label(for="email") Email
+      input#email(type="email" name="email" value=form.email maxlength="120" autocomplete="email" required)
+      label(for="password") Password
+      input#password(type="password" name="password" minlength="8" maxlength="128" autocomplete="new-password" required)
+      small Use at least 8 characters.
+      label(for="confirm") Confirm password
+      input#confirm(type="password" name="confirm" minlength="8" maxlength="128" autocomplete="new-password" required)
+      button(type="submit") Register
+    p Already have an account?#{" "}
+      a(href="/login") Log in

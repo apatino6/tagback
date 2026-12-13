@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h1 Found reports
+  p.subtitle Reports from people who found your tagged items.
+  if reports.length === 0
+    .empty-state
+      h2 No reports yet
+      p If someone sends a report through one of your tags, it will show up here.
+  each report in reports
+    article.card.report(class=report.resolved ? "" : "report-new")
+      .report-heading
+        h2
+          a(href="/items/" + report.item_id)= report.item_name
+        span.pill(class=report.resolved ? "pill-done" : "pill-new")= report.resolved ? "Closed" : "New"
+      p.subtitle From #{report.finder_name} · #{showdate(report.created_at)}
+      p.user-text= report.message
+      if report.contact
+        p
+          strong Contact:#{" "}
+          span= report.contact
+      if !report.resolved
+        .actions
+          form(action="/reports/" + report.report_id + "/back" method="post")
+            button(type="submit") Mark as retrieved
+          form(action="/reports/" + report.report_id + "/close" method="post")
+            button.secondary(type="submit") Dismiss

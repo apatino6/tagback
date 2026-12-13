@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  .form-page.wide-form
+    a.back-link(href="/tag/" + item.tag_code) Back to the tag page
+    h1 Leave a found report
+    h2= item.name
+    p Tell the owner where the item is or how to collect it.
+    if error
+      p.error= error
+    form(action="/tag/" + item.tag_code + "/report" method="post")
+      label(for="finder_name") Your name
+      input#finder_name(name="finder_name" value=form.finder_name minlength="2" maxlength="60" autocomplete="given-name" required)
+      label(for="contact") Email or phone (optional)
+      input#contact(name="contact" value=form.contact maxlength="120")
+      small Only the item's owner can see this. Leave it blank if you prefer to describe a pickup location.
+      label(for="message") Message
+      textarea#message(name="message" rows="5" minlength="5" maxlength="1000" placeholder="I found this in the library and left it at the front desk." required)= form.message
+      small The owner can read your report when they log in. There is no reply feature on this page.
+      button(type="submit") Send report

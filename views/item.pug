@@ -1,0 +1,46 @@
+extends layout
+
+block content
+  .no-print
+    a.back-link(href="/items") ‹ Your items
+    .item-header
+      if item.photo
+        img.item-big-photo(src="/uploads/" + item.photo alt="Photo of " + item.name)
+      div
+        h1= item.name
+        p
+          | #{item.category} ·#{" "}
+          span.pill(class=item.status === "lost" ? "pill-lost" : "pill-safe")= item.status === "lost" ? "Lost" : "Safe"
+        p.subtitle Added #{showdate(item.created_at)}
+        .actions
+          a.button.secondary(href="/items/" + item.item_id + "/edit") Edit item
+          form(action="/items/" + item.item_id + "/status" method="post")
+            button.secondary(type="submit")= item.status === "lost" ? "Mark as safe" : "Mark as lost"
+    if item.description || item.finder_note
+      .card
+        if item.description
+          h2 Private description
+          p.user-text= item.description
+        if item.finder_note
+          h2 Note for the finder
+          p.user-text= item.finder_note
+
+  section.card.tag-section
+    h2.no-print Your tag
+    p.no-print Print this page and cut out the tag below.
+    .print-tag
+      h2 Tagback
+      img.qr-code(src=qr width="240" height="240" alt="QR code for " + item.name)
+      strong If found, please scan
+      p.tag-code= item.tag_code.slice(0, 4) + "-" + item.tag_code.slice(4)
+      p Leave a report for the owner.
+      small= tagurl
+    .actions.no-print
+      button#print(type="button") Print tag
+      a(href="/tag/" + item.tag_code) View public tag page
+
+  section.card.no-print
+    h2 Delete item
+    p Deleting an item also removes its photo and reports. Its printed tag will stop working.
+    form(action="/items/" + item.item_id + "/delete" method="post" data-confirm="Delete this item and all its reports?")
+      button.danger(type="submit") Delete item

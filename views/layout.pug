@@ -1,0 +1,33 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title #{title} | Tagback
+    link(rel="stylesheet" href="/css/style.css")
+    script(src="/js/app.js" defer)
+  body
+    header
+      .header-content
+        a.site-name(href="/") Tagback
+        nav
+          a(href="/#find") Found an item?
+          a(href="/about") About
+          if user
+            a(href="/items") Your items
+            a(href="/reports") Found reports
+              span#badge.badge(data-count=newreports hidden=newreports === 0)= newreports
+            form.logout-form(action="/logout" method="post")
+              button(type="submit") Log out
+          else
+            a(href="/login") Log in
+            a.button.small(href="/register") Register
+    main
+      if user
+        p.signed-in Signed in as #{user.name}
+      if notice
+        p.notice= notice
+      block content
+    #popup.popup(hidden)
+    footer
+      p Tagback · Lost and found

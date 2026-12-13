@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  section.home-intro
+    h1 Keep track of your belongings.
+    p Add an item, print its tag, and give someone a way to reach you if it goes missing.
+    if user
+      a.button(href="/items") View your items
+    else
+      a.button(href="/register") Create an account
+      a.secondary-link(href="/login") Already registered? Log in
+
+  section#find.find-section
+    h2 Found something with a Tagback tag?
+    p Scan the QR code, or enter the code printed below it.
+    if error
+      p.error= error
+    form.code-form(action="/find" method="post")
+      label(for="code") Tag code
+      .code-input
+        input#code(name="code" placeholder="A1B2-C3D4" maxlength="9" required autocomplete="off")
+        button(type="submit") Look up tag
+
+  section.how-it-works
+    h2 How it works
+    ol
+      li Register your belongings and print a tag for each one.
+      li A finder scans the tag, logs in, and leaves a report about the item.
+      li Log in to read the report and arrange to get your item back.

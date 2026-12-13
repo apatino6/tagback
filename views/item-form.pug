@@ -1,0 +1,38 @@
+extends layout
+
+block content
+  .form-page.wide-form
+    a.back-link(href="/items") ‹ Your items
+    h1= title
+    if error
+      p.error= error
+    form.card(action=action method="post" enctype="multipart/form-data")
+      label(for="name") Item name
+      input#name(name="name" value=form.name minlength="2" maxlength="80" placeholder="Blue backpack" required)
+      small The item name appears on the public tag page.
+      label(for="category") Category
+      select#category(name="category" required)
+        each category in categories
+          option(value=category selected=form.category === category)= category
+      label(for="status") Status
+      select#status(name="status" required)
+        option(value="safe" selected=form.status === "safe") Safe
+        option(value="lost" selected=form.status === "lost") Lost
+      label(for="photo") Photo (optional)
+      if form.photo
+        .current-photo
+          img(src="/uploads/" + form.photo alt="Current photo")
+          label.checkbox
+            input(type="checkbox" name="remove_photo" value="yes")
+            | Remove this photo
+      input#photo(type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/gif")
+      small JPG, PNG, WebP, or GIF up to 5 MB. The photo appears on the public tag page so a finder can check it's the right item.
+      label(for="description") Private description (optional)
+      textarea#description(name="description" rows="3" maxlength="500" placeholder="Details to help you identify the item")= form.description
+      small Only you can see this description.
+      label(for="finder_note") Note for the finder (optional)
+      textarea#finder_note(name="finder_note" rows="3" maxlength="300" placeholder="Please leave this at the library front desk.")= form.finder_note
+      small This note appears on the public tag page.
+      .form-actions
+        button(type="submit") Save item
+        a(href="/items") Cancel

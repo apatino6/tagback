@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  .form-page.wide-form
+    h1 Found an item?
+    .card.item-info
+      if item.photo
+        img.item-big-photo(src="/uploads/" + item.photo alt="Photo of " + item.name)
+      h2= item.name
+      p Category: #{item.category}
+      if item.status === "lost"
+        p.pill.pill-lost The owner has marked this item as lost.
+      if item.finder_note
+        h3 A note from the owner
+        p.user-text= item.finder_note
+    h2 Leave a found report
+    if user
+      p Tell the owner where the item is or how to collect it.
+      a.button(href="/tag/" + item.tag_code + "/report") Leave a report
+    else
+      p Log in to tell the owner where the item is or how to collect it. If you do not have an account, you can register from the login page.
+      a.button(href="/tag/" + item.tag_code + "/report") Log in to leave a report

@@ -1,0 +1,46 @@
+extends layout
+
+block content
+  if latest
+    a.alert-card(href="/reports")
+      span.alert-icon !
+      span.alert-text
+        strong Someone found your #{latest.item_name}
+        span.alert-message= latest.message
+      span.alert-link View report ›
+
+  .page-heading
+    div
+      h1 Your items
+      if items.length > 0
+        - const lost = items.filter(function (item) { return item.status === "lost"; }).length
+        p.subtitle #{items.length} item#{items.length === 1 ? "" : "s"} · #{lost} lost
+    a.button(href="/items/new") Add an item
+
+  if items.length === 0
+    .empty-state
+      h2 Add your first item
+      p Each item gets a printable QR tag that a finder can scan.
+  else
+    input#search(type="search" placeholder="Search your items" aria-label="Search your items" autocomplete="off")
+    .item-grid
+      each item in items
+        - const code = item.tag_code.slice(0, 4) + "-" + item.tag_code.slice(4)
+        a.item-card(href="/items/" + item.item_id data-search=(item.name + " " + item.category + " " + code).toLowerCase())
+          if item.photo
+            img.item-photo(src="/uploads/" + item.photo alt="")
+          else
+            span.item-photo.placeholder= item.category.charAt(0)
+          span.item-card-body
+            strong= item.name
+            span.subtitle #{item.category} · #{code}
+            span.pill(class=item.status === "lost" ? "pill-lost" : "pill-safe")= item.status === "lost" ? "Lost" : "Safe"
+    p#no-results.subtitle(hidden) No items match your search.
+
+  section.find-section.find-small
+    h2 Found someone else's item?
+    form(action="/find" method="post")
+      label(for="code") Enter the code printed on its tag
+      .code-input
+        input#code(name="code" placeholder="A1B2-C3D4" maxlength="9" required autocomplete="off")
+        button(type="submit") Look up tag
